@@ -80,8 +80,9 @@
         spr = pRoja * pr;
         si68 = isu68 * i68;
         si13 = isu13 * i13;
-        //otro = otr;
-        total = sN+sH+sR+sT+spn+spr+otr+isu68+isu13; 
+        otro = otr;
+        
+        total = sN+sH+sR+sT+spn+spr+si68+si13+otro; 
 
         p.innerHTML = `RESULTADO:<br><br> NISSAN: ${sN}<br> HORMIGA: ${sH}<br> RABÓN: ${sR}<br> TORTÓN: ${sT}<br>
         PLANA NEGRA: ${spn}<br> PLANA ROJA: ${spr}<br> ISUZU 68: ${si68}<br> ISUZU 13: ${si13} <br> Otro: ${otr}<br> TOTAL DE REJAS LAVADAS EN TURNO: ${total}`;
