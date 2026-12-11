@@ -1,63 +1,76 @@
 *{
-    background: #0b606b;
-    color: black;
-    font-family: 'Tahoma';
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
-.boton{
-    width: 100px;
-    height: 100px;
-    margin: 10px;
-    border-radius: 10px;
+body{
+    background-color: #265e50;
     text-align: center;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 8px;
-    border: transparent;
 }
-
 .contenedor{
+    width: auto;
+    height: 120px;
     display: flex;
-    flex-direction: column;
-    text-align: center;
-    justify-content: center; /* Centra horizontalmente */
-    align-items: center;     /* Centra verticalmente */
-    height: 20vh;           /* Altura completa para centrar verticalmente en toda la página */
-}
-
-.plave {
-    text-align: center;
-    display: block;
-    background: transparent;
-    border: none;
-    margin: 10px;
-}
-#unidadP {
-    text-align: center;
-    display: block;
-    background: rgba(255, 255, 255, 00.3);
-    line-height: 30px;
-    border-radius: 10px;
-    border: none;
-}
-
-#buscarBtn{
-    margin: 10px;
-    padding: 4px 6px;
-    font-size: 0.85em;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 8px;
-    background: rgb(22, 132, 175);
-    width: 80px;
-    height: 30px;
-    border: transparent;
-}
-
-#resultadoP{
-    padding: 10px;
     justify-content: center;
-    margin: 0 auto;
-    display: block;
-    text-align: left;
-    justify-content: left;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    transform: translateX(-4%);
+}
+
+.titulo{
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    width: auto;
+}
+.titulo label{
+    width: 110px;
+    text-align: right;
+    font-size: 16px;
+}
+
+.titulo input{
+    flex: 1;
+    height: 30px;
+    padding: 0 15px;
+}
+input{
+    margin: 0 30px;
+    height: 30px;
+    width: 100px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    padding: 5px;
+    text-align: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.4);
+    transition: all 300ms ease-in-out;
+}
+input:focus{
+    background-color: white;
+    transform: scale(1.05);
+    box-shadow: 13px 13px 100px #969696,
+                -13px -13px 100px #ffffff;
+}
+button{
+    width: 140px;
+    height: 30px;
+    border: none;
+    border-radius: 35px;
+    margin: 5px;
+    padding: 5px;
+    text-align: center;
+    color: black;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(145deg, #facece, #f79f9f, #f87474, #f04949);
+    box-shadow:  20px 20px 50px #242222,
+                -10px -10px 30px #b49090;
+}
+#resultado{
+    text-align: center;
+    justify-content: center;
+    margin: 50px;
 }
