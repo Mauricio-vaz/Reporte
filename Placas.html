@@ -32,6 +32,10 @@
             <label for="pn">Plana Negra:</label>
             <input type="tel" id="pn">
         </div>
+        <div class="titulo">
+            <label for="pl">Plana Larga:</label>
+            <input type="tel" id="pl">
+        </div>
         <div class="titulo">   
             <label for="i68">Isuzu 68:</label>
             <input type="tel" id="i68">
@@ -55,6 +59,7 @@
     let torton = 320;
     let pr = 400;
     let pn = 480;
+    let pl = 560;
     let i68 = 63;
     let i13 = 98;
 
@@ -65,6 +70,7 @@
         const tort = Number(document.getElementById("torton").value);
         const pRoja = Number(document.getElementById("pr").value);
         const pNegra = Number(document.getElementById("pn").value);
+        const pLarga = Number(document.getElementById("pl").value);
         const otr = Number(document.getElementById("otro").value);
         const isu68 = Number(document.getElementById("i68").value);
         const isu13 = Number(document.getElementById("i13").value);
@@ -78,14 +84,15 @@
         sT = tort * torton;
         spn = pNegra * pn;
         spr = pRoja * pr;
+        spl = pLarga * pl;
         si68 = isu68 * i68;
         si13 = isu13 * i13;
         otro = otr;
         
-        total = sN+sH+sR+sT+spn+spr+si68+si13+otro; 
+        total = sN+sH+sR+sT+spn+spr+spl+si68+si13+otro; 
 
         p.innerHTML = `RESULTADO:<br><br> NISSAN: ${sN}<br> HORMIGA: ${sH}<br> RABÓN: ${sR}<br> TORTÓN: ${sT}<br>
-        PLANA NEGRA: ${spn}<br> PLANA ROJA: ${spr}<br> ISUZU 68: ${si68}<br> ISUZU 13: ${si13} <br> Otro: ${otr}<br> TOTAL DE REJAS LAVADAS EN TURNO: ${total}`;
+        PLANA NEGRA: ${spn}<br> PLANA ROJA: ${spr}<br> PLANA LARGA: ${spl}<br> ISUZU 68: ${si68}<br> ISUZU 13: ${si13} <br> Otro: ${otr}<br> TOTAL DE REJAS LAVADAS EN TURNO: ${total}`;
         
         if(total == 0){
             total == null;//si el resultado es 0 que no imprima ni un simbolo
