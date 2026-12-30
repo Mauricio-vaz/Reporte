@@ -1,239 +1,144 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporte De Unidades
-    </title>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reporte De Unidades</title>
 <style>
-    body{
-        font-family: 'Courier New', Courier, monospace;
-        text-align: center;
-        background: #428866;
-    }
-    input::placeholder {
-    color: #3a3737;
-    font-family: 'Courier New', Courier, monospace;
+  body{font-family:'Courier New',Courier,monospace;
+    text-align:center;
+    background:#428866;
+    color:#14252a;
+    margin:0;
+    padding:16px
 }
 
-    body input{
-        display: flex;
-        text-align: center;
-        font-size: 16px;
-        margin: 10px;
-        background: rgba(255, 255, 255, 0.582);
-        
-        line-height: 30px;
-        border-radius: 10px;
-        border: none;
-    }
-    body h1{
-        color: #273b41;
-    }
-    .contenedor{
-        display: inline-block;
-        flex-direction: row;
-        margin: 10px;
-        text-align: center;
-    }
+.campo{
+    margin:8px
+}
 
-    .logro{
-        width: 200px;
-        position: fixed;
-        top: -100px;
-        left: 50%;
-        text-align: center;
-        transform: translateX(-50%);
-        transition: top 0.3s ease, opacity 0.2s ease;
-        font-family: 'monospace';
-        background-color: #589966;
-        color: rgb(24, 22, 22);
-        box-shadow: #000000 1px 3px 5px -1px;
-        padding: 10px 20px;
-        border-radius: 15px;
-        opacity: 0;
-    }
-    
-    .logro.mostrar{
-        animation: bajar 0.5s ease;
-        top: 30px;
-        opacity: 1;
-    }
+.campo label{
+    display:block
+}
 
-    .botones button{
-        display: inline-block;
-        background: rgb(127, 170, 110);
-        text-align: center;
-        color: rgb(185, 180, 180);
-        border: none;
-        border-radius: 5px;
-        padding: 10px 20px;
-        margin: 10px;
-        cursor: pointer;
-    }
+input[type=text]{
+    text-align:center;
+    background:rgba(255,255,255,.75);
+    height:20px;
+    border:none;
+    border-radius:10px;
+    line-height:30px;
+    width:100%;
+    max-width:250px;
+    font:inherit
+}
 
-    .chec{
-        color: #273b41;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        justify-content: center;
-    }
-    
-    #resultado, #resul{
-        color: #273b41;
-    }
+.estado label,button{
+    display:inline-block;
+    background:#cfe6c4;
+    border-radius:8px;
+    padding:8px 10px;
+    margin:5px;
+    cursor:pointer
+}
 
+button{
+    border:none;
+    font:inherit;
+    color:inherit
+}
 
+#aviso{
+    color:#fff;
+    font-weight:bold
+}
 
+#resultado{
+    white-space:pre-wrap
+}
 </style>
+</head>
 <body>
-    <h1>Reporte De Unidades</h1>
-    <div class="contenedor">
-        <div>
-            <label for="hormiga">HORMIGA:</label>
-        <input type="tel" id="hormiga" required>
-        </div>
-        <div>
-            <label for="rabon">RABÓN:</label>
-            <input type="tel" id="rabon">
-        </div>
-        <div>
-            <label for="torton">TORTÓN:</label>
-            <input type="tel" id="torton">
-        </div>
-        <div>
-            <label for="plana">PLANA:</label>
-            <input type="tel" id="plana">
-        </div>
-        <div>
-            <label for="isuzu">ISUZU:</label>
-            <input type="tel" id="isuzu">
-        </div>
-        <div>
-            <label for="nissan">NISSAN:</label>
-            <input type="tel" id="nissan">
-        </div>
-        <div class="logro" id="logro"></div>
-    </div>
+  <h1>Reporte De Unidades</h1>
+  <div id="campos"></div>
+  <div class="estado">
+    <label><input type="radio" name="estado" value="ÁREA LIMPIA"> Limpia</label>
+    <label><input type="radio" name="estado" value="ÁREA SUCIA"> Sucia</label>
+  </div>
+  <button id="copiar">Copiar</button>
+  <p id="aviso" role="status"></p>
+  <h2>Resultado:</h2>
+  <p id="resultado"></p>
 
-    <div class="chec">
-    <input type="radio" name="estado" value="Limpia" onclick="procesar('ÁREA LIMPIA:')">-LIMPIA
-    <input type="radio" name="estado" value="Sucia" onclick="procesar('ÁREA SUCIA:')"> -SUCIA
-    </div>
-    
-    <div class="botones">
-    <button onclick="copiar()">Copiar</button>
-    </div>
-
-    <h2 id="resul">Resultado:</h2>
-    <p id="resultado"></p>
-</body>
-
+<script src="Unidades.js"></script>
 <script>
-    function formatear(unidades, prefijo, threshold = 100){
-        const lista = unidades.split(',').filter(num => num.trim() !== '');
-        const unidadesF = lista.map(num => {
-            const numero = parseInt(num.trim(), 10);
-            if (numero < threshold){
-                return `${prefijo}0${numero}`;
-            } else{
-                return `${prefijo}${numero}`;
-            }
-        });
-        return unidadesF;
-    }
-    //ESTE APARTADO SIRVE PARA QUE ARROJE UN MENSAJE EN VEZ DE UN ALERT
-    function notificacion(texto){
-        const logro = document.getElementById("logro");
+  // [id de la casilla, título en el reporte]
+  const TIPOS = [
+    ['hormiga','HORMIGA'], ['rabon','RABÓN'], ['torton','TORTÓN'],
+    ['plana','PLANAS'], ['isuzu','ISUZU'], ['nissan','NISSAN']
+  ];
+  const lista = typeof unidades === 'undefined' ? {} : unidades;
+  const $ = id => document.getElementById(id);
+  const normal = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-        logro.textContent = texto;
-        logro.classList.add("mostrar");
-        setTimeout(() =>{
-            logro.classList.remove("mostrar");
-        },2500);
-    }
+  $('campos').innerHTML = TIPOS.map(([id, titulo]) =>
+    `<div class="campo"><label for="${id}">${titulo}:</label><input type="text" inputmode="decimal" id="${id}" placeholder="Ej. 5, 12"></div>`
+  ).join('');
 
+  // Busca el número solo entre las unidades del tipo de esa casilla
+  function buscarClave(texto, casilla){
+    const hallada = Object.entries(lista).find(([numero, u]) =>
+      Number(numero) === Number(texto) && normal(u.tipo).split(' ')[0] === casilla);
+    return hallada && hallada[1].clave;
+  }
 
-    function procesar(opcion){
-        const hormigas = document.getElementById('hormiga').value;
-        const rabones = document.getElementById('rabon').value;
-        const tortons = document.getElementById('torton').value;
-        const isuzu = document.getElementById('isuzu').value;
-        const nissan = document.getElementById('nissan').value;
-        const planas = document.getElementById('plana').value;
-        
-        const limpi = document.getElementById('limpi');
-        const suci = document.getElementById('suci');
-        const texto = document.getElementById('resultado');
+  function generar(){
+    const estado = document.querySelector('input[name=estado]:checked');
+    const faltan = [], errores = [];
+    let total = 0, cuerpo = '';
 
-        const hormigaF = formatear(hormigas, 'V-0', 10);
-        const rabonF = formatear(rabones, 'V-0', 10);
-        const tortonF = formatear(tortons, 'V-0', 10);
-        const isuzuF = formatear(isuzu, 'V-0', 10);
-        const nissanF = formatear(nissan, 'V-0', 10);
-        const planaF = formatear(planas, 'VP-0', 10);
-        const totalUnidades = 
-        hormigaF.length +
-        rabonF.length +
-        tortonF.length +
-        isuzuF.length +
-        nissanF.length +
-        planaF.length;
-
-        let resultado = opcion + '<br><br>';
-
-            if (hormigaF.length > 0){
-                resultado +=  '*HORMIGA:*<br>';
-                resultado += hormigaF.join('<br>') + '<br><br>';
-            } 
-            if (rabonF.length > 0){
-                resultado += '*RABÓN:* <br>';
-                resultado += rabonF.join('<br>') + '<br><br>';
-            }
-            if (tortonF.length > 0){
-                resultado += '*TORTÓN*: <br>';
-                resultado += tortonF.join('<br>') + '<br><br>';
-            }
-            if(isuzuF.length > 0){
-                resultado += '*ISUZU*: <br>';
-                resultado += isuzuF.join('<br>') + '<br><br>';
-            }
-            if(nissanF.length > 0 ){
-                resultado += '*NISSAN:* <br>';
-                resultado += nissanF.join('<br>') + '<br><br>';
-            }
-            if(planaF.length > 0){
-                resultado += '*PLANAS*: <br>';
-                resultado += planaF.join('<br>') + '<br><br>';
-            }
-
-            resultado += `Total de unidades en ` + opcion + ` ${totalUnidades}`;
-
-        document.getElementById('resultado').innerHTML = resultado;
+    for (const [id, titulo] of TIPOS){
+      const claves = [];
+      for (const texto of $(id).value.split(/[\s,.]+/).filter(Boolean)){
+        if (!/^\d+$/.test(texto)){ errores.push(texto); continue; }
+        let clave = buscarClave(texto, id);
+        if (!clave){
+          clave = (id === 'plana' ? 'VP-0' : 'V-0') + String(Number(texto)).padStart(2, '0');
+          faltan.push(clave);
+        }
+        claves.push(clave);
+      }
+      if (claves.length) cuerpo += `*${titulo}:*\n${claves.join('\n')}\n\n`;
+      total += claves.length;
     }
 
+    $('resultado').textContent = estado && total
+      ? `*${estado.value}:*\n\n${cuerpo}Total de unidades en ${estado.value}: ${total}`
+      : (total ? 'Elige Limpia o Sucia.' : '');
 
-    function copiar(){
-        const resultado = document.getElementById('resultado').innerText;
-        const textarea = document.createElement('textarea');
-        textarea.value =  resultado;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        notificacion("Copiado");
-    }
+    const avisos = [];
+    if (typeof unidades === 'undefined') avisos.push('No se encontró Unidades.js.');
+    if (faltan.length) avisos.push('No están en la lista: ' + faltan.join(', '));
+    if (errores.length) avisos.push('No se entendió: ' + errores.join(', '));
+    $('aviso').textContent = avisos.join(' ');
+    return Boolean(estado && total);
+  }
 
-    document.addEventListener('DOMContentLoaded', (event) =>{
-        document.addEventListener('keydown', (event)=> {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                procesar('*ÁREA LIMPIA*');
-            }
-        })
-    })
+  document.addEventListener('input', generar);
 
+  $('copiar').addEventListener('click', () => {
+    if (!generar()){ $('aviso').textContent = 'Escribe unidades y elige Limpia o Sucia.'; return; }
+    const area = document.createElement('textarea');
+    area.value = $('resultado').textContent;
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    $('aviso').textContent = ok ? 'Copiado' : 'No se pudo copiar.';
+  });
+
+  generar();
 </script>
+</body>
 </html>
